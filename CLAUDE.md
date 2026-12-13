@@ -34,6 +34,7 @@ brief is the reference: if you and the brief disagree, the brief wins.
 - Colours, type and shapes from `MaterialTheme`; spacing from `MaterialTheme.spacing`. No `Color(0x…)` and no
   invented dp values for padding.
 - `start` and `end`, never `left` and `right`.
+- Vector drawables use only platform attributes (`?android:attr/...`): there is no AppCompat in this project.
 - What the user types uses `rememberSaveable`, so it survives rotation.
 - `LazyColumn` items always have `key = { it.id }`.
 - Screens are small composables that take their data and callbacks as parameters (hoisted state), with a
