@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">אבידות ומציאות</string>
+
+    <!-- Items list -->
+    <string name="list_title">אבידות ומציאות</string>
+    <string name="list_empty">אין עדיין פריטים. לחצו על + כדי לדווח.</string>
+    <string name="add_item">דיווח על פריט</string>
+    <string name="item_id_value">מזהה: %1$s</string>
+    <string name="returned">הוחזר</string>
+
+    <!-- Item fields -->
+    <string name="field_title">כותרת</string>
+    <string name="field_id">מזהה</string>
+    <string name="field_phone">טלפון ליצירת קשר</string>
+    <string name="field_location">מיקום</string>
+    <string name="field_status">סטטוס</string>
+    <string name="status_returned">הוחזר לבעליו</string>
+    <string name="status_not_returned">עדיין לא הוחזר</string>
+
+    <!-- New, details and edit -->
+    <string name="new_item_title">פריט חדש</string>
+    <string name="details_title">פרטי הפריט</string>
+    <string name="edit_item_title">עריכת פריט</string>
+    <string name="item_not_found">הפריט הזה כבר לא קיים.</string>
+    <string name="back">חזרה</string>
+    <string name="save">שמירה</string>
+    <string name="edit">עריכה</string>
+    <string name="delete">מחיקה</string>
+    <string name="cancel">ביטול</string>
+    <string name="delete_confirm_title">למחוק את הפריט?</string>
+    <string name="delete_confirm_text">אי אפשר לבטל את זה.</string>
+
+    <!-- Form errors -->
+    <string name="error_required">שדה חובה</string>
+    <string name="error_id_taken">כבר יש פריט עם המזהה הזה</string>
+</resources>

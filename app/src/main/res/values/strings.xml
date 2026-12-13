@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Lost &amp; Found</string>
+
+    <!-- Items list -->
+    <string name="list_title">Lost &amp; Found</string>
+    <string name="list_empty">No items yet. Tap + to report one.</string>
+    <string name="add_item">Report an item</string>
+    <string name="item_id_value">ID: %1$s</string>
+    <string name="returned">Returned</string>
+
+    <!-- Item fields -->
+    <string name="field_title">Title</string>
+    <string name="field_id">ID</string>
+    <string name="field_phone">Contact phone</string>
+    <string name="field_location">Location</string>
+    <string name="field_status">Status</string>
+    <string name="status_returned">Returned to its owner</string>
+    <string name="status_not_returned">Not returned yet</string>
+
+    <!-- New, details and edit -->
+    <string name="new_item_title">New item</string>
+    <string name="details_title">Item details</string>
+    <string name="edit_item_title">Edit item</string>
+    <string name="item_not_found">This item does not exist anymore.</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_confirm_title">Delete this item?</string>
+    <string name="delete_confirm_text">You cannot undo this.</string>
+
+    <!-- Form errors -->
+    <string name="error_required">Required</string>
+    <string name="error_id_taken">Another item already has this ID</string>
+</resources>
