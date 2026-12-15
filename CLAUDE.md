@@ -35,6 +35,8 @@ brief is the reference: if you and the brief disagree, the brief wins.
   invented dp values for padding.
 - `start` and `end`, never `left` and `right`.
 - Vector drawables use only platform attributes (`?android:attr/...`): there is no AppCompat in this project.
+- The phone field accepts only digits, `-` and a leading `+`. `KeyboardType.Phone` alone is not enough: check
+  the text in `onValueChange`.
 - What the user types uses `rememberSaveable`, so it survives rotation.
 - `LazyColumn` items always have `key = { it.id }`.
 - Screens are small composables that take their data and callbacks as parameters (hoisted state), with a

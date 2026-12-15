@@ -109,7 +109,8 @@ fun ItemFormScreen(
             ItemPicture(Modifier.size(56.dp))
             FormField(R.string.field_title, title, { title = it }, if (showErrors) titleError else null)
             FormField(R.string.field_id, id, { id = it }, if (showErrors) idError else null)
-            FormField(R.string.field_phone, phone, { phone = it }, null, KeyboardType.Phone)
+            // KeyboardType.Phone only picks the keyboard; a paste or a hardware keyboard can still type letters.
+            FormField(R.string.field_phone, phone, { if (isPhoneText(it)) phone = it }, null, KeyboardType.Phone)
             FormField(R.string.field_location, location, { location = it }, null)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = isReturned, onCheckedChange = { isReturned = it })
@@ -130,6 +131,10 @@ fun ItemFormScreen(
         )
     }
 }
+
+/** True if [text] has only what a phone number can have: digits, "-" and a "+" at the start. */
+fun isPhoneText(text: String): Boolean =
+    text.withIndex().all { (index, char) -> char.isDigit() || char == '-' || (char == '+' && index == 0) }
 
 /** One text field with its label, and an error message under it when [error] is not null. */
 @Composable
