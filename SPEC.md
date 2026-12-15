@@ -56,4 +56,4 @@ never the item.
 
 ## Out of scope
 
-No real database, no camera or gallery, no network, no login, no search.
+No real database, no camera or gallery.
