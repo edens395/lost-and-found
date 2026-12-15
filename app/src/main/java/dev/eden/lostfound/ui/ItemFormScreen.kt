@@ -68,6 +68,9 @@ fun ItemFormScreen(
         !Model.isIdFree(id.trim(), exceptId = originalId) -> R.string.error_id_taken
         else -> null
     }
+    val phoneError = if (phone.isBlank()) R.string.error_required else null
+    val locationError = if (location.isBlank()) R.string.error_required else null
+    val hasErrors = titleError != null || idError != null || phoneError != null || locationError != null
 
     val spacing = MaterialTheme.spacing
     Scaffold(
@@ -92,7 +95,7 @@ fun ItemFormScreen(
                 Button(
                     onClick = {
                         showErrors = true
-                        if (titleError == null && idError == null) {
+                        if (!hasErrors) {
                             onSave(Item(id.trim(), title.trim(), phone.trim(), location.trim(), isReturned))
                         }
                     },
@@ -114,8 +117,14 @@ fun ItemFormScreen(
             FormField(R.string.field_title, title, { title = it }, if (showErrors) titleError else null)
             FormField(R.string.field_id, id, { id = it }, if (showErrors) idError else null)
             // KeyboardType.Phone only picks the keyboard; a paste or a hardware keyboard can still type letters.
-            FormField(R.string.field_phone, phone, { if (isPhoneText(it)) phone = it }, null, KeyboardType.Phone)
-            FormField(R.string.field_location, location, { location = it }, null)
+            FormField(
+                R.string.field_phone,
+                phone,
+                { if (isPhoneText(it)) phone = it },
+                if (showErrors) phoneError else null,
+                KeyboardType.Phone,
+            )
+            FormField(R.string.field_location, location, { location = it }, if (showErrors) locationError else null)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = isReturned, onCheckedChange = { isReturned = it })
                 Text(stringResource(R.string.returned))

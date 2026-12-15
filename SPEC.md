@@ -11,8 +11,8 @@ and mark an item as returned when it gets back to its owner.
 | --- | --- | --- |
 | `id` | String | typed by the user, must be unique and not empty, can be changed in Edit |
 | `title` | String | e.g. "Black wallet", must not be empty |
-| `phone` | String | contact phone, phone keyboard |
-| `location` | String | where it was lost or found |
+| `phone` | String | contact phone, must not be empty |
+| `location` | String | where it was lost or found, must not be empty |
 | `isReturned` | Boolean | returned to its owner or not |
 
 Every item shows the same static picture from `res/drawable`. No camera and no gallery.
@@ -51,7 +51,7 @@ never the item.
 2. Tap a checkbox: the status changes, and Details shows the same status.
 3. Edit an item and change its id and title, then Save: the list shows the new values, once.
 4. Delete an item: it is gone from the list.
-5. Save with an empty title or id, or an id that is taken: an error shows and nothing is saved.
+5. Save with an empty title, id, phone or location, or an id that is taken: an error shows and nothing is saved.
 6. Rotate the phone while typing in New item or Edit item: the text stays.
 
 ## Out of scope
