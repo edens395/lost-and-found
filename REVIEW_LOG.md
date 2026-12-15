@@ -9,13 +9,14 @@ Things the agent got wrong, how we noticed, and how we fixed them. At least 3.
 - **מה עשיתי כדי לתקן:** הוספתי את הפונקציה `isPhoneText`. היא מחזירה `true` רק לספרות, ל-`-` ול-`+` בתחילת המספר. ב-`onValueChange` של שדה הטלפון הטקסט משתנה רק אם `isPhoneText` מחזירה `true`, אז תו לא חוקי פשוט לא נכנס. הוספתי גם בדיקת יחידה `PhoneTextTest`.
 - **כלל:** ב-`CLAUDE.md`, תחת UI and state rules: שדה הטלפון מקבל רק ספרות, `-` ו-`+` בהתחלה, ו-`KeyboardType.Phone` לבד לא מספיק.
 
-## 2 · TODO
+## 2 · המקלדת מסתירה את הטופס במצב רוחב
 
-- **Generated:**
-- **Why wrong:**
-- **Found by:**
-- **Fix:**
-- **Rule:**
+- **במה הסוכן טעה:** הסוכן הפעיל `enableEdgeToEdge()` בכל המסכים, והסתמך על `android:windowSoftInputMode="adjustResize"` במניפסט כדי שהמסך יתכווץ כשהמקלדת נפתחת. כשהאפליקציה מצוירת edge-to-edge, `adjustResize` כבר לא מקטין את המסך. במצב רוחב המקלדת כיסתה את כל השדות, כולל השדה שמקלידים בו, ואת כפתורי CANCEL ו-SAVE.
+- **איך שמתי לב:** ביקשתי מהסוכן לחפש באגים, והוא העלה את זה כבעיה אפשרית. בדקתי באמולטור במצב רוחב במסך New Item, ומעל המקלדת נשארו רק הכותרת והתמונה:
+
+  ![המקלדת מכסה את הטופס במסך New Item](docs/review/keyboard-landscape.png)
+
+- **מה עשיתי כדי לתקן:** הוספתי `Modifier.imePadding()` ל-`Scaffold` ב-`ui/ItemFormScreen.kt`. עכשיו כל המסך נגמר מעל המקלדת: השדות נגללים, והשדה שמקלידים בו נשאר גלוי. כפתורי CANCEL, DELETE ו-SAVE יושבים מעל המקלדת. התיקון חל על New Item ועל Edit Item, כי שניהם משתמשים באותו טופס.
 
 ## 3 · TODO
 

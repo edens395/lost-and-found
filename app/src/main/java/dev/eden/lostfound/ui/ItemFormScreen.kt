@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -70,6 +71,9 @@ fun ItemFormScreen(
 
     val spacing = MaterialTheme.spacing
     Scaffold(
+        // imePadding: the whole screen ends above the keyboard, so the fields and buttons are never under it.
+        // (With enableEdgeToEdge, adjustResize in the manifest no longer does this for us.)
+        modifier = Modifier.imePadding(),
         topBar = { LostFoundTopBar(screenTitle, onBack = onBack) },
         bottomBar = {
             // CANCEL, (DELETE on Edit only,) SAVE: one row of equal buttons at the bottom.
