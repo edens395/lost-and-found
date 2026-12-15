@@ -5,10 +5,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,12 +15,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,6 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.eden.lostfound.model.Item
 import dev.eden.lostfound.model.Model
+import dev.eden.lostfound.ui.ItemPicture
 import dev.eden.lostfound.ui.LostFoundTopBar
 import dev.eden.lostfound.ui.theme.LostFoundTheme
 import dev.eden.lostfound.ui.theme.spacing
@@ -73,7 +73,7 @@ fun ItemsListScreen(
     Scaffold(
         topBar = { LostFoundTopBar(stringResource(R.string.list_title)) },
         floatingActionButton = {
-            FloatingActionButton(onClick = onAddClick) {
+            SmallFloatingActionButton(onClick = onAddClick) {
                 Icon(painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.add_item))
             }
         },
@@ -84,11 +84,7 @@ fun ItemsListScreen(
                 modifier = Modifier.padding(innerPadding).padding(spacing.l),
             )
         } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(innerPadding),
-                contentPadding = PaddingValues(spacing.l),
-                verticalArrangement = Arrangement.spacedBy(spacing.s),
-            ) {
+            LazyColumn(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
                 // key = id: each row follows its item, even when items are added, removed or change id.
                 items(items, key = { it.id }) { item ->
                     ItemRow(
@@ -106,17 +102,16 @@ fun ItemsListScreen(
 @Composable
 fun ItemRow(item: Item, onClick: () -> Unit, onReturnedChange: (Boolean) -> Unit) {
     val spacing = MaterialTheme.spacing
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    Column {
         Row(
-            modifier = Modifier.padding(spacing.m),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = spacing.s, vertical = spacing.s),
             horizontalArrangement = Arrangement.spacedBy(spacing.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Image(
-                painterResource(R.drawable.item_picture),
-                contentDescription = null, // the same picture for every item, so it says nothing new
-                modifier = Modifier.size(56.dp),
-            )
+            ItemPicture(Modifier.size(56.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     item.title,
@@ -125,16 +120,14 @@ fun ItemRow(item: Item, onClick: () -> Unit, onReturnedChange: (Boolean) -> Unit
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    stringResource(R.string.item_id_value, item.id),
+                    item.id,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Checkbox(checked = item.isReturned, onCheckedChange = onReturnedChange)
-                Text(stringResource(R.string.returned), style = MaterialTheme.typography.labelSmall)
-            }
+            Checkbox(checked = item.isReturned, onCheckedChange = onReturnedChange)
         }
+        HorizontalDivider()
     }
 }
 
@@ -145,8 +138,8 @@ private fun ItemsListScreenPreview() {
     LostFoundTheme {
         ItemsListScreen(
             items = listOf(
-                Item("1001", "Black wallet", "050-1234567", "Library"),
-                Item("1002", "Car keys", "052-7654321", "Parking lot B", isReturned = true),
+                Item("LF-1024", "Black backpack", "054-1234567", "Library"),
+                Item("LF-1025", "AirPods case", "052-7654321", "Cafeteria", isReturned = true),
             ),
             onItemClick = {},
             onReturnedChange = { _, _ -> },

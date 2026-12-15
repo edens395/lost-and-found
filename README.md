@@ -10,7 +10,7 @@ Jetpack Compose: a list of items, a screen to report a new item, a details scree
 
 1. Android Studio (current stable), **File › Open**, choose this folder, and let Gradle sync.
 2. Pick an emulator or a phone with Android 13 (API 33) or newer.
-3. Press **Run ▶**. The app opens on the items list, with three sample items.
+3. Press **Run ▶**. The app opens on the items list, with four sample items.
 
 From a terminal:
 

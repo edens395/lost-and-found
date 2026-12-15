@@ -2,31 +2,28 @@
     <string name="app_name">Lost &amp; Found</string>
 
     <!-- Items list -->
-    <string name="list_title">Lost &amp; Found</string>
+    <string name="list_title">Items List</string>
     <string name="list_empty">No items yet. Tap + to report one.</string>
     <string name="add_item">Report an item</string>
-    <string name="item_id_value">ID: %1$s</string>
-    <string name="returned">Returned</string>
+        <string name="returned">returned</string>
 
     <!-- Item fields -->
-    <string name="field_title">Title</string>
-    <string name="field_id">ID</string>
-    <string name="field_phone">Contact phone</string>
-    <string name="field_location">Location</string>
-    <string name="field_status">Status</string>
-    <string name="status_returned">Returned to its owner</string>
-    <string name="status_not_returned">Not returned yet</string>
+    <string name="field_title">title</string>
+    <string name="field_id">id</string>
+    <string name="field_phone">phone</string>
+    <string name="field_location">location</string>
 
     <!-- New, details and edit -->
-    <string name="new_item_title">New item</string>
-    <string name="details_title">Item details</string>
-    <string name="edit_item_title">Edit item</string>
+    <string name="new_item_title">New Item</string>
+    <string name="details_title">Item Details</string>
+    <string name="edit_item_title">Edit Item</string>
     <string name="item_not_found">This item does not exist anymore.</string>
     <string name="back">Back</string>
-    <string name="save">Save</string>
-    <string name="edit">Edit</string>
-    <string name="delete">Delete</string>
-    <string name="cancel">Cancel</string>
+    <string name="detail_line">%1$s: %2$s</string>
+    <string name="save">SAVE</string>
+    <string name="edit">EDIT</string>
+    <string name="delete">DELETE</string>
+    <string name="cancel">CANCEL</string>
     <string name="delete_confirm_title">Delete this item?</string>
     <string name="delete_confirm_text">You cannot undo this.</string>
 

@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -27,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import dev.eden.lostfound.R
 import dev.eden.lostfound.model.Item
 import dev.eden.lostfound.model.Model
@@ -66,14 +69,44 @@ fun ItemFormScreen(
     }
 
     val spacing = MaterialTheme.spacing
-    Scaffold(topBar = { LostFoundTopBar(screenTitle, onBack = onBack) }) { innerPadding ->
+    Scaffold(
+        topBar = { LostFoundTopBar(screenTitle, onBack = onBack) },
+        bottomBar = {
+            // CANCEL, (DELETE on Edit only,) SAVE: one row of equal buttons at the bottom.
+            Row(
+                modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(spacing.s),
+                horizontalArrangement = Arrangement.spacedBy(spacing.s),
+            ) {
+                OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.cancel))
+                }
+                if (onDelete != null) {
+                    OutlinedButton(onClick = { showDeleteDialog = true }, modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.delete))
+                    }
+                }
+                Button(
+                    onClick = {
+                        showErrors = true
+                        if (titleError == null && idError == null) {
+                            onSave(Item(id.trim(), title.trim(), phone.trim(), location.trim(), isReturned))
+                        }
+                    },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(stringResource(R.string.save))
+                }
+            }
+        },
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(spacing.l),
-            verticalArrangement = Arrangement.spacedBy(spacing.m),
+            verticalArrangement = Arrangement.spacedBy(spacing.s),
         ) {
+            ItemPicture(Modifier.size(56.dp))
             FormField(R.string.field_title, title, { title = it }, if (showErrors) titleError else null)
             FormField(R.string.field_id, id, { id = it }, if (showErrors) idError else null)
             FormField(R.string.field_phone, phone, { phone = it }, null, KeyboardType.Phone)
@@ -81,22 +114,6 @@ fun ItemFormScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = isReturned, onCheckedChange = { isReturned = it })
                 Text(stringResource(R.string.returned))
-            }
-            Button(
-                onClick = {
-                    showErrors = true
-                    if (titleError == null && idError == null) {
-                        onSave(Item(id.trim(), title.trim(), phone.trim(), location.trim(), isReturned))
-                    }
-                },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(stringResource(R.string.save))
-            }
-            if (onDelete != null) {
-                OutlinedButton(onClick = { showDeleteDialog = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.delete))
-                }
             }
         }
     }
@@ -141,9 +158,9 @@ private fun FormField(
 private fun EditFormPreview() {
     LostFoundTheme {
         ItemFormScreen(
-            screenTitle = "Edit item",
-            initial = Item("1001", "Black wallet", "050-1234567", "Library"),
-            originalId = "1001",
+            screenTitle = "Edit Item",
+            initial = Item("LF-1024", "Black backpack", "054-1234567", "Library, 2nd floor"),
+            originalId = "LF-1024",
             onSave = {},
             onBack = {},
             onDelete = {},

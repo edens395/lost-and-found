@@ -34,7 +34,7 @@ never the item.
 ## Data
 
 - `Model` is a singleton `object` in memory, the app's "database", as in class. The data is gone when the app
-  closes. It starts with three sample items.
+  closes. It starts with four sample items.
 - Its list is a `mutableStateListOf`, so every screen that reads it shows changes when you come back to it.
 - Edit gets the **original id** in the Intent and updates by that id. Changing the id replaces the item in
   the same place; it never adds a second copy or loses the item.

@@ -10,9 +10,10 @@ import androidx.compose.runtime.mutableStateListOf
  */
 object Model {
     val items = mutableStateListOf(
-        Item("1001", "Black wallet", "050-1234567", "Library, 2nd floor"),
-        Item("1002", "Car keys", "052-7654321", "Parking lot B"),
-        Item("1003", "Blue umbrella", "054-1112233", "Cafeteria", isReturned = true),
+        Item("LF-1024", "Black backpack", "054-1234567", "Library, 2nd floor"),
+        Item("LF-1025", "AirPods case", "052-7654321", "Cafeteria"),
+        Item("LF-1026", "Student card", "050-1112233", "Building A, room 104"),
+        Item("LF-1027", "Water bottle", "053-9876543", "Gym", isReturned = true),
     )
 
     fun getItem(id: String): Item? = items.find { it.id == id }

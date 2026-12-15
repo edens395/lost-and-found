@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The one static picture every item shows (no camera or gallery in this assignment): a parcel on a teal circle. -->
+<!-- The one static picture every item shows (no camera or gallery in this assignment): a white bag on dark teal. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="96dp"
     android:height="96dp"
     android:viewportWidth="96"
     android:viewportHeight="96">
-    <!-- background circle -->
+    <!-- dark teal square -->
     <path
-        android:fillColor="#FF9CF1F6"
-        android:pathData="M48,0a48,48 0,1 1,0 96a48,48 0,1 1,0 -96z" />
-    <!-- box lid -->
+        android:fillColor="#FF2F5D6B"
+        android:pathData="M0,0h96v96h-96z" />
+    <!-- handle: an outline on top of the bag -->
     <path
-        android:fillColor="#FF00696E"
-        android:pathData="M22,28h52v12h-52z" />
-    <!-- box body -->
+        android:fillColor="#FFDDEEF2"
+        android:pathData="M38,26h20v12h-5v-7h-10v7h-5z" />
+    <!-- bag body with rounded corners -->
     <path
-        android:fillColor="#FF4A9A9E"
-        android:pathData="M26,40h44v30h-44z" />
-    <!-- handle slot -->
+        android:fillColor="#FFDDEEF2"
+        android:pathData="M30,36h36a4,4 0,0 1,4 4v24a4,4 0,0 1,-4 4h-36a4,4 0,0 1,-4 -4v-24a4,4 0,0 1,4 -4z" />
+    <!-- dark stripe across the bag -->
     <path
-        android:fillColor="#FF002022"
-        android:pathData="M40,46h16v5h-16z" />
+        android:fillColor="#FF2F5D6B"
+        android:pathData="M40,48h16v4h-16z" />
 </vector>
